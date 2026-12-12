@@ -1,0 +1,38 @@
+const density = 'Ñ@#W$9876543210?!abc;:+=-,._'
+let got;
+
+function preload() {
+  got = loadImage('DSC05778.JPG')
+}
+
+function setup() {
+  got.resize(20, 0);
+  createCanvas(300, 450)
+  got.loadPixels()
+  noLoop()
+}
+
+function draw() {
+  background(0)
+
+  let w = width / got.width
+  let h = height / got.height
+  for (let j = 0; j < got.height; j++) {
+    for (let i = 0; i < got.width; i++) {
+      const pixelIndex = (i + j * got.width) * 4;
+      const r = got.pixels[pixelIndex + 0];
+      const g = got.pixels[pixelIndex + 1];
+      const b = got.pixels[pixelIndex + 2];
+      const avg = (r + g + b)/ 3
+      const charIndex = floor(map(avg, 0, 255, density.length , 0));
+      const c = density.charAt(charIndex);
+
+      noStroke()     
+      fill(255)
+      /* square(i * w, j * h, w) */
+      textSize(w)
+      textAlign(CENTER, CENTER)
+      text(c, i * w + w * 0.5, j * h + h * 0.5)
+    }
+  }
+}
