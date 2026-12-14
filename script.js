@@ -27,15 +27,15 @@ function draw() {
       const g = vdd.pixels[pixelIndex + 1];
       const b = vdd.pixels[pixelIndex + 2];
       const avg = (r + g + b)/ 3
-      const charIndex = floor(map(avg, 0, 255, density.length , 0));
+      const charIndex = floor(map(avg, 0, 255, density.length, 0));
       const c = density.charAt(charIndex);
 
-      noStroke()     
+      noStroke()    
       fill(r, g, b)
-      /* square(i * w, j * h, w) */
+      /* square(i * w, j * h, w) */ 
       textSize(w)
       textAlign(CENTER, CENTER)
-      text(c, i * w + w * 0.5, j * h + h * 0.5)
+      text(c, i * w + w * 0.5, j * h + h * 0.5) 
     }
   }
 }
