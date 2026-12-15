@@ -8,7 +8,7 @@ let vdd;
 
 function setup() {
   vdd = createCapture(VIDEO);
-  vdd.size(70, 70);
+  vdd.size(100, 100);
   /*noLoop()*/
   /*createCanvas(vdd.width, vdd.height)*/
   vdd.position(0, 0);
