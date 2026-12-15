@@ -8,10 +8,10 @@ let vdd;
 
 function setup() {
   /*vdd = createCapture(VIDEO); */
-  got.resize(100, 100);
-  noloop()
-  /*createCanvas(400, 400)
-  vdd.position(0, 0);
+  got.resize(100, 0);
+  noLoop()
+  createCanvas(got.width, got.height)
+  /*vdd.position(0, 0);
   frameRate(24);*/
 }
 
@@ -23,7 +23,7 @@ function draw() {
 
   for (let j = 0; j < got.height; j++) {
     for (let i = 0; i < got.width; i++) {
-      const pixelIndex = (i + j * vdd.width) * 4;
+      const pixelIndex = (i + j * got.width) * 4;
       const r = got.pixels[pixelIndex + 0];
       const g = got.pixels[pixelIndex + 1];
       const b = got.pixels[pixelIndex + 2];
