@@ -10,7 +10,7 @@ function setup() {
   vdd = createCapture(VIDEO);
   vdd.size(100, 100);
   /*noLoop()*/
-  /*createCanvas(vdd.width, vdd.height)*/
+  createCanvas(600, 600)
   vdd.position(0, 0);
   frameRate(24);
 }
